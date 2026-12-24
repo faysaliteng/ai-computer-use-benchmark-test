@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "test": "windows",
+  "draw": {
+    "seed": "win1"
+  },
+  "program": {
+    "name": "OpenSky",
+    "version": "0.9.13",
+    "changed": ""
+  },
+  "ai": {
+    "model": "Claude Sonnet 5.6",
+    "effort": "low",
+    "service": "through an OpenAI-format service"
+  },
+  "computer": {
+    "system": "Windows Server 2025 (a machine of GitHub Actions)",
+    "chip": "the standard one of windows-2025",
+    "browser": ""
+  },
+  "date": "2026-12-24",
+  "run": {
+    "number": 2,
+    "of": 2
+  },
+  "result": {
+    "right": 6,
+    "of": 7,
+    "seconds": 394.0,
+    "questions": 57
+  },
+  "list": [
+    {
+      "name": "service",
+      "right": true,
+      "seconds": 46.4,
+      "end": "ended (0)"
+    },
+    {
+      "name": "hang",
+      "right": true,
+      "seconds": 31.7,
+      "end": "ended (0)"
+    },
+    {
+      "name": "names",
+      "right": true,
+      "seconds": 34.5,
+      "end": "ended (0)"
+    },
+    {
+      "name": "clock",
+      "right": false,
+      "seconds": 30.8,
+      "end": "ended (0)"
+    },
+    {
+      "name": "page",
+      "right": true,
+      "seconds": 180.2,
+      "end": "time over"
+    },
+    {
+      "name": "startup",
+      "right": true,
+      "seconds": 30,
+      "end": "ended (0)"
+    },
+    {
+      "name": "path",
+      "right": true,
+      "seconds": 40.4,
+      "end": "ended (0)"
+    }
+  ],
+  "note": "Its first run did not count: our script had not installed Electron, so it could not start."
+}

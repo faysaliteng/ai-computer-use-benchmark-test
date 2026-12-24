@@ -1,0 +1,89 @@
+# A template. Copy it to .github/workflows/windows.yml in your own PRIVATE copy of this repository.
+# How to use it, and what to take care of: windows/README.md
+name: Windows problems
+
+on:
+  workflow_dispatch:
+    inputs:
+      install:
+        description: PowerShell that installs your program, for example "pip install my-agent"
+        required: true
+      agent:
+        description: Its command line with {task} in it, for example "python -m my_agent run {task}"
+        required: true
+      key_name:
+        description: The environment variable your program reads its key from
+        default: OPENAI_API_KEY
+      draw:
+        description: The seed
+        default: win1
+      tasks:
+        description: Only these, for example "hang,page" (empty is all)
+        default: ''
+      limit:
+        description: Seconds for each task
+        default: '180'
+      about:
+        description: 'For the result: --name … --version … --model … --effort … --service …'
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  judge: # Is the judge right on this kind of machine? It needs no key.
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: ./windows/prepare.ps1
+        shell: pwsh
+      - run: node windows/run.js dry
+        shell: pwsh
+
+  test:
+    needs: judge
+    runs-on: windows-2025
+    timeout-minutes: 60
+    # What you type in reaches the scripts as environment variables and never as part of their text.
+    env:
+      INSTALL: ${{ inputs.install }}
+      AGENT: ${{ inputs.agent }}
+      KEY_NAME: ${{ inputs.key_name }}
+      DRAW: ${{ inputs.draw }}
+      TASKS: ${{ inputs.tasks }}
+      LIMIT: ${{ inputs.limit }}
+      ABOUT: ${{ inputs.about }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install the program # without the key
+        shell: pwsh
+        run: |
+          Invoke-Expression $env:INSTALL
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - run: ./windows/prepare.ps1
+        shell: pwsh
+      - name: The test
+        shell: pwsh
+        env:
+          AI_KEY: ${{ secrets.AI_KEY }}
+        run: |
+          if (-not $env:AI_KEY) { throw 'Add your key as the secret AI_KEY first.' }
+          Set-Item "env:$env:KEY_NAME" $env:AI_KEY
+          Remove-Item env:AI_KEY
+          $more = @(); if ($env:TASKS) { $more += '--only', $env:TASKS }
+          $about = @(node -e "console.log(require('./lib/options.js').split(process.env.ABOUT).join('\n'))") | Where-Object { $_ }
+          node windows/run.js --agent $env:AGENT --seed $env:DRAW --limit $env:LIMIT --json result.json @more @about
+          # 1 means that some task went wrong: that is a result, not a broken workflow.
+          if ($LASTEXITCODE -gt 1) { exit $LASTEXITCODE } else { exit 0 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: result, path: result.json, if-no-files-found: warn, retention-days: 5 }

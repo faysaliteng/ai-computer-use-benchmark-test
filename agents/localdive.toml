@@ -1,0 +1,23 @@
+# The settings localdive had in the race. localdive reads them only from its own config.toml, so copy this file
+# there, put the address and the key of your own service into the copy, and keep the key out of git.
+planner = "llm"
+max_steps = 600
+max_seconds = 0
+allow_risky = true
+
+[brain]
+runtime = "custom"
+base_url = "https://api.example.com/v1"
+api_key = ""
+model = "claude-sonnet-5.6"
+vision = true
+timeout = 180
+
+[eyes]
+runtime = "custom"
+base_url = "https://api.example.com/v1"
+api_key = ""
+model = "claude-sonnet-5.6"
+vision = true
+timeout = 180
+adapter = "generic-json"

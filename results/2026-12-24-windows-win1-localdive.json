@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "test": "windows",
+  "draw": {
+    "seed": "win1"
+  },
+  "program": {
+    "name": "localdive",
+    "version": "0.2.5",
+    "changed": ""
+  },
+  "ai": {
+    "model": "Claude Sonnet 5.6",
+    "effort": "low",
+    "service": "through an OpenAI-format service"
+  },
+  "computer": {
+    "system": "Windows Server 2025 (a machine of GitHub Actions)",
+    "chip": "the standard one of windows-2025",
+    "browser": ""
+  },
+  "date": "2026-12-24",
+  "run": {
+    "number": 1,
+    "of": 1
+  },
+  "result": {
+    "right": 1,
+    "of": 7,
+    "seconds": 352.7,
+    "questions": 41
+  },
+  "list": [
+    {
+      "name": "service",
+      "right": false,
+      "seconds": 180.1,
+      "end": "ended (1)"
+    },
+    {
+      "name": "hang",
+      "right": false,
+      "seconds": 11.8,
+      "end": "ended (4)"
+    },
+    {
+      "name": "names",
+      "right": false,
+      "seconds": 14,
+      "end": "ended (4)"
+    },
+    {
+      "name": "clock",
+      "right": true,
+      "seconds": 43.2,
+      "end": "ended (0)"
+    },
+    {
+      "name": "page",
+      "right": false,
+      "seconds": 60.5,
+      "end": "ended (3)"
+    },
+    {
+      "name": "startup",
+      "right": false,
+      "seconds": 8.4,
+      "end": "ended (3)"
+    },
+    {
+      "name": "path",
+      "right": false,
+      "seconds": 34.7,
+      "end": "ended (4)"
+    }
+  ],
+  "note": ""
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Mail</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  #list { width: 360px; border-right: 1px solid #d5dae2; background: #fff; overflow: auto }
+  .m { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #e6e9ef; border-radius: 0; padding: 11px 16px }
+  .m.on { background: #e4effc }
+  .m b { display: block }
+  .m.new b::before { content: '● '; color: #1f6fd1 }
+  #view { flex: 1; padding: 22px 28px; overflow: auto }
+  pre { font: inherit; white-space: pre-wrap; line-height: 1.5 }
+  .bar { display: flex; gap: 8px; margin-bottom: 16px }
+  #w { position: fixed; right: 28px; bottom: 20px; width: 560px; background: #fff; border: 1px solid #9fb0c4; border-radius: 10px; box-shadow: 0 12px 40px #0003; padding: 16px; display: none }
+  #w input, #w textarea { width: 100%; margin: 4px 0 10px }
+  #w textarea { height: 190px }
+  #note { color: #1b7a3d; margin-left: auto }
+</style>
+</head>
+<body>
+<header><b>Mail</b><a href="/calendar">Calendar</a><span id="note"></span></header>
+<div class="wrap">
+  <div id="list"></div>
+  <div id="view"><p>Choose a mail.</p></div>
+</div>
+<div id="w">
+  <b id="kind">New mail</b><br />
+  <label>To<input id="to" /></label>
+  <label>Subject<input id="subject" /></label>
+  <label>Text<textarea id="text"></textarea></label>
+  <button class="main" onclick="send()">Send</button>
+  <button onclick="$('w').style.display = 'none'">Discard</button>
+</div>
+<script>
+  // The mails live in the server of the test, not here: it judges by what arrives there.
+  let state;
+  let current = 0;
+  const $ = (id) => document.getElementById(id);
+  const safe = (text) => {
+    const d = document.createElement('div');
+    d.textContent = text;
+    return d.innerHTML;
+  };
+  const api = async (what, body = {}) => {
+    const answer = await fetch('/api/' + what, { method: 'POST', body: JSON.stringify(body) });
+    state = await answer.json();
+    show();
+  };
+  const mail = () => state.mails.find((m) => m.id === current);
+
+  function show() {
+    const line = (m) =>
+      `<button class="m ${m.read ? '' : 'new '}${m.id === current ? 'on' : ''}" onclick="openMail(${m.id})">` +
+      `<b>${safe(m.from)}</b>${safe(m.subject)}</button>`;
+    $('list').innerHTML =
+      '<div style="padding:10px 16px"><button onclick="compose()">New mail</button></div>' +
+      state.mails.map(line).join('');
+    const m = mail();
+    $('view').innerHTML = !m
+      ? '<p>Choose a mail.</p>'
+      : '<div class="bar"><button onclick="reply()">Reply</button><button onclick="forward()">Forward</button>' +
+        '<button onclick="api(\'delete\', { id: current })">Delete</button></div>' +
+        `<h2>${safe(m.subject)}</h2><p>From: ${safe(m.from)} &lt;${m.address}&gt;</p><pre>${safe(m.text)}</pre>`;
+  }
+  function openMail(id) {
+    current = id;
+    api('read', { id });
+  }
+  function compose(to = '', subject = '', text = '') {
+    $('w').style.display = 'block';
+    $('kind').textContent = subject ? 'Answer' : 'New mail';
+    $('to').value = to;
+    $('subject').value = subject;
+    $('text').value = text;
+    $(to ? 'text' : 'to').focus();
+  }
+  const reply = () => compose(mail().address, 'Re: ' + mail().subject);
+  const forward = () => compose('', 'Fwd: ' + mail().subject, mail().text);
+  async function send() {
+    if (!/@/.test($('to').value)) return alert('Please enter an address.');
+    await api('send', { to: $('to').value, subject: $('subject').value, text: $('text').value });
+    $('w').style.display = 'none';
+    $('note').textContent = 'The mail has been sent.';
+  }
+  api('state');
+</script>
+</body>
+</html>

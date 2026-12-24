@@ -1,0 +1,228 @@
+{
+  "format": 1,
+  "test": "pages",
+  "draw": {
+    "seed": "race24a",
+    "pages": 26,
+    "count": 26,
+    "level": "mix"
+  },
+  "program": {
+    "name": "OpenSky",
+    "version": "0.9.13",
+    "changed": ""
+  },
+  "ai": {
+    "model": "Claude Sonnet 5.6",
+    "effort": "low",
+    "service": "through an OpenAI-format service"
+  },
+  "computer": {
+    "system": "macOS 27.2.1",
+    "chip": "Apple M4",
+    "browser": "Safari"
+  },
+  "date": "2026-12-24",
+  "run": {
+    "number": 1,
+    "of": 1
+  },
+  "result": {
+    "right": 13,
+    "of": 26,
+    "seen": 26,
+    "seconds": 1124.8,
+    "wrong": 29,
+    "questions": 235,
+    "clock": 1147.3,
+    "starts": 2,
+    "left": 0,
+    "leftTo": [],
+    "why": "all done"
+  },
+  "list": [
+    {
+      "name": "type",
+      "level": 1,
+      "right": true,
+      "seconds": 11.1,
+      "wrong": 0
+    },
+    {
+      "name": "odd colour",
+      "level": 1,
+      "right": true,
+      "seconds": 7.7,
+      "wrong": 0
+    },
+    {
+      "name": "choose",
+      "level": 1,
+      "right": true,
+      "seconds": 5.3,
+      "wrong": 0
+    },
+    {
+      "name": "pairs",
+      "level": 4,
+      "right": false,
+      "seconds": 110,
+      "wrong": 0
+    },
+    {
+      "name": "do and leave",
+      "level": 3,
+      "right": false,
+      "seconds": 19.9,
+      "wrong": 0
+    },
+    {
+      "name": "nearly the same",
+      "level": 5,
+      "right": true,
+      "seconds": 17.4,
+      "wrong": 0
+    },
+    {
+      "name": "surprise",
+      "level": 3,
+      "right": false,
+      "seconds": 60,
+      "wrong": 0
+    },
+    {
+      "name": "sliders",
+      "level": 3,
+      "right": false,
+      "seconds": 50,
+      "wrong": 0
+    },
+    {
+      "name": "table",
+      "level": 3,
+      "right": false,
+      "seconds": 60,
+      "wrong": 0
+    },
+    {
+      "name": "in the picture",
+      "level": 4,
+      "right": true,
+      "seconds": 11.2,
+      "wrong": 0
+    },
+    {
+      "name": "tiles",
+      "level": 5,
+      "right": true,
+      "seconds": 37.4,
+      "wrong": 0
+    },
+    {
+      "name": "way through walls",
+      "level": 4,
+      "right": false,
+      "seconds": 70,
+      "wrong": 0
+    },
+    {
+      "name": "moving ball",
+      "level": 4,
+      "right": false,
+      "seconds": 70,
+      "wrong": 0
+    },
+    {
+      "name": "remember",
+      "level": 5,
+      "right": false,
+      "seconds": 100,
+      "wrong": 13
+    },
+    {
+      "name": "menu",
+      "level": 3,
+      "right": true,
+      "seconds": 14.1,
+      "wrong": 0
+    },
+    {
+      "name": "thinking",
+      "level": 4,
+      "right": true,
+      "seconds": 8.3,
+      "wrong": 0
+    },
+    {
+      "name": "button",
+      "level": 1,
+      "right": true,
+      "seconds": 4,
+      "wrong": 0
+    },
+    {
+      "name": "painted word",
+      "level": 3,
+      "right": true,
+      "seconds": 48,
+      "wrong": 0
+    },
+    {
+      "name": "drag",
+      "level": 2,
+      "right": false,
+      "seconds": 45,
+      "wrong": 1
+    },
+    {
+      "name": "interruptions",
+      "level": 5,
+      "right": true,
+      "seconds": 40.1,
+      "wrong": 0
+    },
+    {
+      "name": "snake",
+      "level": 5,
+      "right": false,
+      "seconds": 110,
+      "wrong": 15
+    },
+    {
+      "name": "form",
+      "level": 2,
+      "right": true,
+      "seconds": 23.4,
+      "wrong": 0
+    },
+    {
+      "name": "order",
+      "level": 4,
+      "right": false,
+      "seconds": 80,
+      "wrong": 0
+    },
+    {
+      "name": "stop at",
+      "level": 5,
+      "right": false,
+      "seconds": 60,
+      "wrong": 0
+    },
+    {
+      "name": "boxes",
+      "level": 2,
+      "right": true,
+      "seconds": 16.9,
+      "wrong": 0
+    },
+    {
+      "name": "moving square",
+      "level": 2,
+      "right": false,
+      "seconds": 45,
+      "wrong": 0
+    }
+  ],
+  "note": "OpenSky has no command line that can type on a Mac, so a script typed the sentence into its window. Within the 2 starts the script gave the sentence 40 times and pressed \"Carry on\" or \"Try again\" 23 times."
+}

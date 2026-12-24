@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "test": "windows",
+  "draw": {
+    "seed": "win1"
+  },
+  "program": {
+    "name": "SwoopDive",
+    "version": "between 0.9.2 and 0.10.0",
+    "changed": ""
+  },
+  "ai": {
+    "model": "Claude Sonnet 5.6",
+    "effort": "low",
+    "service": "through an OpenAI-format service"
+  },
+  "computer": {
+    "system": "Windows Server 2025 (a machine of GitHub Actions)",
+    "chip": "the standard one of windows-2025",
+    "browser": ""
+  },
+  "date": "2026-12-24",
+  "run": {
+    "number": 1,
+    "of": 1
+  },
+  "result": {
+    "right": 3,
+    "of": 4,
+    "seconds": 235.0,
+    "questions": 45
+  },
+  "list": [
+    {
+      "name": "service",
+      "right": true,
+      "seconds": 69.8,
+      "end": "ended (0)"
+    },
+    {
+      "name": "hang",
+      "right": false,
+      "seconds": 64,
+      "end": "ended (1)"
+    },
+    {
+      "name": "names",
+      "right": true,
+      "seconds": 52.5,
+      "end": "ended (0)"
+    },
+    {
+      "name": "clock",
+      "right": true,
+      "seconds": 48.7,
+      "end": "ended (0)"
+    },
+    {
+      "name": "page",
+      "right": false,
+      "skipped": "the test key was used up"
+    },
+    {
+      "name": "startup",
+      "right": false,
+      "skipped": "the test key was used up"
+    },
+    {
+      "name": "path",
+      "right": false,
+      "skipped": "the test key was used up"
+    }
+  ],
+  "note": ""
+}

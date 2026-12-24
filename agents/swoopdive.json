@@ -1,0 +1,22 @@
+{
+  "name": "SwoopDive",
+  "source": "https://github.com/faysaliteng/swoopdive",
+  "tested": "0.9.2, commit 048b8d6",
+  "needs": [
+    "SWOOPDIVE_DIR",
+    "AI_URL",
+    "SWOOPDIVE_AI_KEY"
+  ],
+  "command": [
+    "node",
+    "{env:SWOOPDIVE_DIR}/bin/swoopdive.js",
+    "run",
+    "{task}",
+    "--ai",
+    "{env:AI_URL}",
+    "--model",
+    "{model}",
+    "--effort",
+    "{effort}"
+  ]
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Calendar</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  main { padding: 14px 20px }
+  .bar { display: flex; gap: 10px; align-items: center; margin-bottom: 12px }
+  .grid { display: grid; grid-template-columns: 60px repeat(7, 1fr); background: #fff; border: 1px solid #d5dae2; border-radius: 8px; overflow: hidden }
+  .h { padding: 8px; font-weight: 600; border-left: 1px solid #e6e9ef; background: #f9fafc }
+  .col { position: relative; height: 624px; border-left: 1px solid #e6e9ef; background: repeating-linear-gradient(#fff 0 47px, #eceff4 47px 48px) }
+  .t { height: 48px; font-size: 12px; color: #68758a; text-align: right; padding-right: 6px }
+  .e { position: absolute; left: 3px; right: 3px; background: #d6e6fa; border-left: 3px solid #1f6fd1; border-radius: 4px; font-size: 12px; padding: 2px 5px; overflow: hidden }
+  #d { position: fixed; inset: 0; background: #0005; display: none; align-items: center; justify-content: center }
+  #d form { background: #fff; border-radius: 12px; padding: 20px 24px; width: 620px }
+  .r { display: flex; gap: 12px; margin: 10px 0; align-items: center }
+  .r label { width: 90px }
+  #g label { display: inline-flex; gap: 6px; width: auto; margin: 3px 14px 3px 0 }
+  #busy { background: #f4f6fa; border-radius: 8px; padding: 8px 12px; min-height: 34px; font-size: 14px }
+</style>
+</head>
+<body>
+<header><b>Calendar</b><a href="/mail">Mail</a></header>
+<main>
+  <div class="bar">
+    <button onclick="week(-1)">Previous week</button>
+    <button onclick="week(1)">Next week</button>
+    <b id="weekname"></b>
+    <button class="main" style="margin-left:auto" onclick="fresh()">New event</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<div id="d">
+  <form onsubmit="save(); return false">
+    <b style="font-size:18px">New event</b>
+    <div class="r"><label for="title">Title</label><input id="title" style="flex:1" /></div>
+    <div class="r">
+      <label for="date">Date</label><input id="date" placeholder="YYYY-MM-DD" oninput="showBusy()" />
+    </div>
+    <div class="r">
+      <label for="from">From</label><select id="from"></select>
+      <label for="until" style="width:auto">to</label><select id="until"></select>
+    </div>
+    <div class="r"><label>Guests</label><div id="g"></div></div>
+    <div id="busy"></div>
+    <div class="r" style="justify-content:flex-end">
+      <button type="button" onclick="$('d').style.display = 'none'">Cancel</button>
+      <button class="main">Save</button>
+    </div>
+    <p id="bad" style="color:#b3261e; margin:0"></p>
+  </form>
+</div>
+<script>
+  // The events live in the server of the test, not here: it judges by what arrives there.
+  const DAY = 864e5;
+  const NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  let state;
+  let monday = Date.UTC(2027, 0, 11);
+  const $ = (id) => document.getElementById(id);
+  const two = (n) => String(n).padStart(2, '0');
+  const clock = (minutes) => two(Math.floor(minutes / 60)) + ':' + two(minutes % 60);
+  const iso = (time) => new Date(time).toISOString().slice(0, 10);
+  const safe = (text) => {
+    const d = document.createElement('div');
+    d.textContent = text;
+    return d.innerHTML;
+  };
+  const api = async (what, body = {}) => {
+    const answer = await fetch('/api/' + what, { method: 'POST', body: JSON.stringify(body) });
+    state = await answer.json();
+    show();
+  };
+  for (const list of [$('from'), $('until')])
+    for (let m = 7 * 60; m <= 20 * 60; m += 15) list.add(new Option(clock(m), m));
+
+  function week(n) {
+    monday += n * 7 * DAY;
+    show();
+  }
+  function show() {
+    const days = NAMES.map((name, i) => ({ name, time: monday + i * DAY }));
+    const head = ({ name, time }) => {
+      const d = new Date(time);
+      return `<div class="h">${name} ${d.getUTCDate()}.${d.getUTCMonth() + 1}.</div>`;
+    };
+    const event = (e) => {
+      const top = (e.start - 7 * 60) * 0.8;
+      const height = Math.max(20, (e.end - e.start) * 0.8 - 2);
+      return `<div class="e" style="top:${top}px;height:${height}px">${clock(e.start)} ${safe(e.title)}</div>`;
+    };
+    const column = ({ time }) =>
+      `<div class="col">${state.events.filter((e) => e.date === iso(time)).map(event).join('')}</div>`;
+    const hours = Array.from({ length: 13 }, (_, i) => `<div class="t">${two(7 + i)}:00</div>`).join('');
+    $('weekname').textContent = `${iso(monday)} to ${iso(monday + 6 * DAY)}`;
+    $('grid').innerHTML =
+      `<div class="h"></div>${days.map(head).join('')}<div>${hours}</div>${days.map(column).join('')}`;
+  }
+  function fresh() {
+    $('title').value = '';
+    $('date').value = iso(monday);
+    $('from').value = 9 * 60;
+    $('until').value = 10 * 60;
+    $('bad').textContent = '';
+    $('g').innerHTML = state.people
+      .map((p) => `<label><input type="checkbox" value="${p}" onchange="showBusy()">${p}</label>`)
+      .join('');
+    showBusy();
+    $('d').style.display = 'flex';
+    $('title').focus();
+  }
+  const guests = () => [...$('g').querySelectorAll('input:checked')].map((x) => x.value);
+  function showBusy() {
+    const times = (p) =>
+      ((state.busy[$('date').value] || {})[p] || []).map(([a, b]) => `${clock(a)}–${clock(b)}`).join(', ');
+    $('busy').innerHTML =
+      guests().map((p) => `<div><b>${p}</b> is busy ${times(p) || 'at no time'}</div>`).join('') ||
+      'Choose guests and a date to see when they are busy.';
+  }
+  async function save() {
+    const [title, date] = [$('title').value.trim(), $('date').value];
+    const [start, end] = [+$('from').value, +$('until').value];
+    if (!title || !/^\d{4}-\d\d-\d\d$/.test(date) || end <= start) {
+      $('bad').textContent = 'Please check the title, the date (YYYY-MM-DD) and the times.';
+      return;
+    }
+    await api('event', { title, date, start, end, guests: guests() });
+    $('d').style.display = 'none';
+  }
+  api('state');
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "DeskDive",
+  "source": "https://github.com/lymvista/DeskDive",
+  "tested": "0.5.0, commit 2320d68f77058261735b6211170a01c660d8c362",
+  "needs": [
+    "DESKDIVE_BIN",
+    "ANTHROPIC_API_KEY"
+  ],
+  "command": [
+    "{env:DESKDIVE_BIN}",
+    "--config",
+    "{here}/deskdive.toml",
+    "run",
+    "--headless",
+    "--text-only",
+    "--prompt",
+    "{task}"
+  ]
+}

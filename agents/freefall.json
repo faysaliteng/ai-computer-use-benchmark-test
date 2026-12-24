@@ -1,0 +1,28 @@
+{
+  "name": "Freefall",
+  "source": "https://github.com/walidboulanouar/freefall",
+  "tested": "0.3.1, commit 88520b21c6afdb85ad616d3486ca6cf988a40eeb",
+  "needs": [
+    "FREEFALL_PYTHON",
+    "ANTHROPIC_API_KEY",
+    "AI_URL"
+  ],
+  "env": {
+    "FREEFALL_ANTHROPIC_BASE_URL": "{env:AI_URL}",
+    "FREEFALL_OPENAI_BASE_URL": "{env:AI_URL}"
+  },
+  "command": [
+    "{env:FREEFALL_PYTHON}",
+    "-m",
+    "freefall",
+    "run",
+    "--config",
+    "{here}/freefall.toml",
+    "--live",
+    "--yes-live",
+    "--text",
+    "{task}",
+    "--runs-dir",
+    "{out}/runs"
+  ]
+}

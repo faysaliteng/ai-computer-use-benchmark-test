@@ -1,0 +1,21 @@
+{
+  "name": "localdive",
+  "source": "https://github.com/EschatiaLabs/localdive",
+  "tested": "0.2.5, commit d7b161f789077078527242b2f942d705ac7f26b2",
+  "needs": [
+    "LOCALDIVE_PYTHON"
+  ],
+  "command": [
+    "{env:LOCALDIVE_PYTHON}",
+    "-m",
+    "localdive",
+    "do",
+    "{task}",
+    "--planner",
+    "llm",
+    "--yolo",
+    "--app",
+    "{app}",
+    "--verbose"
+  ]
+}

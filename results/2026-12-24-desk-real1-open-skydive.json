@@ -1,0 +1,104 @@
+{
+  "format": 1,
+  "test": "desk",
+  "draw": {
+    "seed": "real1",
+    "jobs": [
+      "calendar",
+      "meeting",
+      "mail",
+      "install",
+      "write",
+      "fix",
+      "word",
+      "photo",
+      "video"
+    ]
+  },
+  "program": {
+    "name": "open-skydive",
+    "version": "0.1.5",
+    "changed": ""
+  },
+  "ai": {
+    "model": "Claude Sonnet 5.6",
+    "effort": "not set",
+    "service": "a Claude plan, through Claude Code"
+  },
+  "computer": {
+    "system": "macOS 27.2.1",
+    "chip": "Apple M4",
+    "browser": "Safari"
+  },
+  "date": "2026-12-24",
+  "run": {
+    "number": 1,
+    "of": 1
+  },
+  "result": {
+    "right": 6,
+    "of": 7,
+    "seconds": 450.1
+  },
+  "list": [
+    {
+      "name": "calendar",
+      "right": true,
+      "seconds": 35.9,
+      "end": "ended (0)",
+      "seen": 27.4
+    },
+    {
+      "name": "meeting",
+      "right": true,
+      "seconds": 55.2,
+      "end": "ended (0)",
+      "seen": 48.6
+    },
+    {
+      "name": "mail",
+      "right": false,
+      "seconds": 180,
+      "end": "time over"
+    },
+    {
+      "name": "install",
+      "right": true,
+      "seconds": 16,
+      "end": "ended (0)",
+      "seen": 4.2
+    },
+    {
+      "name": "write",
+      "right": false,
+      "skipped": "not valid: a fault of our test, not of the program"
+    },
+    {
+      "name": "fix",
+      "right": false,
+      "skipped": "not valid: a fault of our test, not of the program"
+    },
+    {
+      "name": "word",
+      "right": true,
+      "seconds": 28.9,
+      "end": "ended (0)",
+      "seen": 23.2
+    },
+    {
+      "name": "photo",
+      "right": true,
+      "seconds": 27,
+      "end": "ended (0)",
+      "seen": 24.1
+    },
+    {
+      "name": "video",
+      "right": true,
+      "seconds": 107.1,
+      "end": "ended (0)",
+      "seen": 103.9
+    }
+  ],
+  "note": "It used its own way to work with Claude Code. The cut of the film was drawn for each program by itself."
+}

@@ -1,0 +1,27 @@
+# The settings DeskDive had in the race. Put the address of your own service into `endpoint`.
+# The key comes from the environment variable named in api_key_env.
+version = 1
+
+[providers.bench]
+kind = "openai-compat"
+endpoint = "https://api.example.com/v1"
+model = "claude-sonnet-5.6"
+api_key_env = "ANTHROPIC_API_KEY"
+vision_max_edge = 1920
+
+[routing]
+speech = "disabled"
+brain = { provider = "bench", model = "claude-sonnet-5.6" }
+decide = "local"
+motor = "direct"
+verify = "os"
+
+[control]
+execution_mode = "standard"
+model_timeout_secs = 3600
+action_block_enabled = false
+pacing = "fast"
+interrupt_on_external_input = false
+
+[ui]
+locale = "en"

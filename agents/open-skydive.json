@@ -1,0 +1,29 @@
+{
+  "name": "open-skydive",
+  "source": "https://github.com/Anil-matcha/open-skydive",
+  "tested": "0.1.5, commit 061c545af7d18f804624154cb82cfec1610f1580",
+  "needs": [
+    "OPENSKYDIVE_PYTHON",
+    "ANTHROPIC_API_KEY",
+    "AI_URL"
+  ],
+  "env": {
+    "OPENSKYDIVE_ANTHROPIC_BASE_URL": "{env:AI_URL}",
+    "OPENSKYDIVE_OPENAI_BASE_URL": "{env:AI_URL}"
+  },
+  "command": [
+    "{env:OPENSKYDIVE_PYTHON}",
+    "-m",
+    "openskydive.cli",
+    "run",
+    "--config",
+    "{here}/open-skydive.toml",
+    "--live",
+    "--yes-live",
+    "--no-confirm",
+    "--text",
+    "{task}",
+    "--runs-dir",
+    "{out}/runs"
+  ]
+}

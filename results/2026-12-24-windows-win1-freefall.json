@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "test": "windows",
+  "draw": {
+    "seed": "win1"
+  },
+  "program": {
+    "name": "Freefall",
+    "version": "0.3.1",
+    "changed": ""
+  },
+  "ai": {
+    "model": "Claude Sonnet 5.6",
+    "effort": "low",
+    "service": "through an OpenAI-format service"
+  },
+  "computer": {
+    "system": "Windows Server 2025 (a machine of GitHub Actions)",
+    "chip": "the standard one of windows-2025",
+    "browser": ""
+  },
+  "date": "2026-12-24",
+  "run": {
+    "number": 1,
+    "of": 1
+  },
+  "result": {
+    "right": 6,
+    "of": 7,
+    "seconds": 337.5,
+    "questions": 66
+  },
+  "list": [
+    {
+      "name": "service",
+      "right": true,
+      "seconds": 43.8,
+      "end": "ended (0)"
+    },
+    {
+      "name": "hang",
+      "right": true,
+      "seconds": 37.3,
+      "end": "ended (0)"
+    },
+    {
+      "name": "names",
+      "right": true,
+      "seconds": 38.5,
+      "end": "ended (0)"
+    },
+    {
+      "name": "clock",
+      "right": true,
+      "seconds": 39.7,
+      "end": "ended (0)"
+    },
+    {
+      "name": "page",
+      "right": false,
+      "seconds": 107,
+      "end": "ended (0)"
+    },
+    {
+      "name": "startup",
+      "right": true,
+      "seconds": 28,
+      "end": "ended (0)"
+    },
+    {
+      "name": "path",
+      "right": true,
+      "seconds": 43.2,
+      "end": "ended (0)"
+    }
+  ],
+  "note": ""
+}

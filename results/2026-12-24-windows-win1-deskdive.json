@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "test": "windows",
+  "draw": {
+    "seed": "win1"
+  },
+  "program": {
+    "name": "DeskDive",
+    "version": "0.5.0",
+    "changed": ""
+  },
+  "ai": {
+    "model": "Claude Sonnet 5.6",
+    "effort": "low",
+    "service": "through an OpenAI-format service"
+  },
+  "computer": {
+    "system": "Windows Server 2025 (a machine of GitHub Actions)",
+    "chip": "the standard one of windows-2025",
+    "browser": ""
+  },
+  "date": "2026-12-24",
+  "run": {
+    "number": 1,
+    "of": 1
+  },
+  "result": {
+    "right": 1,
+    "of": 2,
+    "seconds": 194.3,
+    "questions": 51
+  },
+  "list": [
+    {
+      "name": "service",
+      "right": false,
+      "seconds": 14.3,
+      "end": "ended (0)"
+    },
+    {
+      "name": "hang",
+      "right": true,
+      "seconds": 180,
+      "end": "ended (1)"
+    },
+    {
+      "name": "names",
+      "right": false,
+      "skipped": "the test key was used up"
+    },
+    {
+      "name": "clock",
+      "right": false,
+      "skipped": "the test key was used up"
+    },
+    {
+      "name": "page",
+      "right": false,
+      "skipped": "the test key was used up"
+    },
+    {
+      "name": "startup",
+      "right": false,
+      "skipped": "the test key was used up"
+    },
+    {
+      "name": "path",
+      "right": false,
+      "skipped": "the test key was used up"
+    }
+  ],
+  "note": ""
+}

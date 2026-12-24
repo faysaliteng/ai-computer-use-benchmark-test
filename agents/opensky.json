@@ -1,0 +1,21 @@
+{
+  "name": "OpenSky",
+  "source": "https://github.com/saadkamal/opensky",
+  "tested": "0.9.13, commit cd7a42fbcec160da5ec389bbd5d0257eb46ffa70",
+  "needs": [
+    "OPENSKY_DIR",
+    "OPENSKY_ELECTRON",
+    "AI_URL",
+    "OPENSKY_CUSTOM_API_KEY"
+  ],
+  "env": {
+    "OPENSKY_CUSTOM_BASE_URL": "{env:AI_URL}",
+    "BENCH_TASK": "{task}",
+    "BENCH_MODEL": "{model}",
+    "BENCH_DATA": "{out}/opensky"
+  },
+  "command": [
+    "{env:OPENSKY_ELECTRON}",
+    "{here}/opensky-start.js"
+  ]
+}

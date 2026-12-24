@@ -1,0 +1,13 @@
+{
+  "name": "ai-computer-use-benchmark-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "How well does an AI use a computer? Random browser pages, an office, real Mac apps and Windows problems, judged from outside.",
+  "license": "MIT",
+  "bin": { "cu-bench": "bench.js" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/pages.test.js test/run.test.js test/desk.test.js test/windows.test.js test/results.test.js test/repository.test.js",
+    "test:mac-helper": "node --test test/mac-helper.test.js"
+  }
+}

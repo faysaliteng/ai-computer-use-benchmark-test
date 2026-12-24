@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "test": "desk",
+  "draw": {
+    "seed": "real1",
+    "jobs": [
+      "calendar",
+      "meeting",
+      "mail",
+      "install",
+      "write",
+      "fix",
+      "word",
+      "photo",
+      "video"
+    ]
+  },
+  "program": {
+    "name": "DeskDive",
+    "version": "0.5.0",
+    "changed": "one line: the mouse pointer is no longer taken for a window that lies over the target"
+  },
+  "ai": {
+    "model": "Claude Sonnet 5.6",
+    "effort": "low",
+    "service": "a Claude plan, through Claude Code"
+  },
+  "computer": {
+    "system": "macOS 27.2.1",
+    "chip": "Apple M4",
+    "browser": "Safari"
+  },
+  "date": "2026-12-24",
+  "run": {
+    "number": 1,
+    "of": 1
+  },
+  "result": {
+    "right": 0,
+    "of": 0,
+    "seconds": 0
+  },
+  "list": [
+    {
+      "name": "calendar",
+      "right": false,
+      "skipped": "waited for a confirmation that nobody could give"
+    },
+    {
+      "name": "meeting",
+      "right": false,
+      "skipped": "waited for a confirmation that nobody could give"
+    },
+    {
+      "name": "mail",
+      "right": false,
+      "skipped": "waited for a confirmation that nobody could give"
+    },
+    {
+      "name": "install",
+      "right": false,
+      "skipped": "waited for a confirmation that nobody could give"
+    },
+    {
+      "name": "write",
+      "right": false,
+      "skipped": "not valid: a fault of our test, not of the program"
+    },
+    {
+      "name": "fix",
+      "right": false,
+      "skipped": "not valid: a fault of our test, not of the program"
+    },
+    {
+      "name": "word",
+      "right": false,
+      "skipped": "waited for a confirmation that nobody could give"
+    },
+    {
+      "name": "photo",
+      "right": false,
+      "skipped": "waited for a confirmation that nobody could give"
+    },
+    {
+      "name": "video",
+      "right": false,
+      "skipped": "waited for a confirmation that nobody could give"
+    }
+  ],
+  "note": "Its tools were used by Claude Code over MCP. In every job it waited for a confirmation on the Mac that nobody was there to give, so nothing counts. The cut of the film was drawn for each program by itself."
+}

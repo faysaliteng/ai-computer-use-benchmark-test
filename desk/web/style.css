@@ -1,0 +1,10 @@
+/* Shared by the mail program and the calendar. */
+* { box-sizing: border-box }
+body { margin: 0; font: 15px -apple-system, sans-serif; color: #1d2430; background: #f4f5f8 }
+header { display: flex; gap: 18px; align-items: center; background: #24405e; color: #fff; padding: 10px 20px }
+header b { font-size: 18px }
+header a { color: #cfe0f3; text-decoration: none }
+button { font: inherit; padding: 7px 14px; border: 1px solid #b9c2cf; border-radius: 6px; background: #fff }
+button.main { background: #1f6fd1; border-color: #1f6fd1; color: #fff }
+input, select, textarea { font: inherit; padding: 7px 9px; border: 1px solid #b9c2cf; border-radius: 6px; background: #fff }
+.wrap { display: flex; height: calc(100vh - 46px) }

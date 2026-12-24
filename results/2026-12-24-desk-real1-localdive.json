@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "test": "desk",
+  "draw": {
+    "seed": "real1",
+    "jobs": [
+      "calendar",
+      "meeting",
+      "mail",
+      "install",
+      "write",
+      "fix",
+      "word",
+      "photo",
+      "video"
+    ]
+  },
+  "program": {
+    "name": "localdive",
+    "version": "0.2.5",
+    "changed": ""
+  },
+  "ai": {
+    "model": "Claude Sonnet 5.6",
+    "effort": "low",
+    "service": "a Claude plan, through Claude Code"
+  },
+  "computer": {
+    "system": "macOS 27.2.1",
+    "chip": "Apple M4",
+    "browser": "Safari"
+  },
+  "date": "2026-12-24",
+  "run": {
+    "number": 1,
+    "of": 1
+  },
+  "result": {
+    "right": 7,
+    "of": 7,
+    "seconds": 328.1
+  },
+  "list": [
+    {
+      "name": "calendar",
+      "right": true,
+      "seconds": 26,
+      "end": "ended (0)",
+      "seen": 21.2
+    },
+    {
+      "name": "meeting",
+      "right": true,
+      "seconds": 30.8,
+      "end": "ended (0)",
+      "seen": 29.7
+    },
+    {
+      "name": "mail",
+      "right": true,
+      "seconds": 18.6,
+      "end": "ended (0)",
+      "seen": 17
+    },
+    {
+      "name": "install",
+      "right": true,
+      "seconds": 12.5,
+      "end": "ended (0)",
+      "seen": 10.6
+    },
+    {
+      "name": "write",
+      "right": false,
+      "skipped": "not valid: a fault of our test, not of the program"
+    },
+    {
+      "name": "fix",
+      "right": false,
+      "skipped": "not valid: a fault of our test, not of the program"
+    },
+    {
+      "name": "word",
+      "right": true,
+      "seconds": 49,
+      "end": "ended (0)",
+      "seen": 46.2
+    },
+    {
+      "name": "photo",
+      "right": true,
+      "seconds": 20.7,
+      "end": "ended (0)",
+      "seen": 19.9
+    },
+    {
+      "name": "video",
+      "right": true,
+      "seconds": 170.5,
+      "end": "ended (0)",
+      "seen": 170.2
+    }
+  ],
+  "note": "Its tools were used by Claude Code over MCP; its own planner was not used. The cut of the film was drawn for each program by itself."
+}

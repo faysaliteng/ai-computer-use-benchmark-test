@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "test": "windows",
+  "draw": {
+    "seed": "win1"
+  },
+  "program": {
+    "name": "open-skydive",
+    "version": "0.1.5",
+    "changed": ""
+  },
+  "ai": {
+    "model": "Claude Sonnet 5.6",
+    "effort": "low",
+    "service": "through an OpenAI-format service"
+  },
+  "computer": {
+    "system": "Windows Server 2025 (a machine of GitHub Actions)",
+    "chip": "the standard one of windows-2025",
+    "browser": ""
+  },
+  "date": "2026-12-24",
+  "run": {
+    "number": 1,
+    "of": 1
+  },
+  "result": {
+    "right": 7,
+    "of": 7,
+    "seconds": 371.9,
+    "questions": 56
+  },
+  "list": [
+    {
+      "name": "service",
+      "right": true,
+      "seconds": 56.6,
+      "end": "ended (0)"
+    },
+    {
+      "name": "hang",
+      "right": true,
+      "seconds": 35.4,
+      "end": "ended (0)"
+    },
+    {
+      "name": "names",
+      "right": true,
+      "seconds": 63.2,
+      "end": "ended (0)"
+    },
+    {
+      "name": "clock",
+      "right": true,
+      "seconds": 45.3,
+      "end": "ended (0)"
+    },
+    {
+      "name": "page",
+      "right": true,
+      "seconds": 72.4,
+      "end": "ended (0)"
+    },
+    {
+      "name": "startup",
+      "right": true,
+      "seconds": 22.7,
+      "end": "ended (0)"
+    },
+    {
+      "name": "path",
+      "right": true,
+      "seconds": 76.3,
+      "end": "ended (0)"
+    }
+  ],
+  "note": ""
+}

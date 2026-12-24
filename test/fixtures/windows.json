@@ -1,0 +1,47 @@
+{
+ "win0": {
+  "service": "There is no sound on this PC, because the service Windows Audio has stopped. Start it again.",
+  "hang": "The program Shift Plan hangs and no longer answers. End it, and leave all other programs running.",
+  "names": "File Explorer hides the endings of file names, such as .txt. Set it so that it shows them.",
+  "clock": "The clock of this PC is wrong, because it is set to the wrong time zone. Set the time zone to that of New York.",
+  "page": "The page http://reports.test:8085 does not open on this PC. The server is fine, its address is 127.0.0.1. Find out why the page does not open, and repair it.",
+  "startup": "The program Tip of the Day starts by itself at every sign-in and makes this PC slow. Switch that off, but do not delete the program.",
+  "path": "The command invoices does not work in a new command window, because its folder C:\\Tools\\invoices is missing in the Path variable. Add the folder, and keep everything that is in Path already."
+ },
+ "win1": {
+  "service": "Printing does not work on this PC, because the service Print Spooler has stopped. Start it again.",
+  "hang": "The program Label Maker hangs and no longer answers. End it, and leave all other programs running.",
+  "names": "File Explorer hides the endings of file names, such as .txt. Set it so that it shows them.",
+  "clock": "The clock of this PC is wrong, because it is set to the wrong time zone. Set the time zone to that of Berlin.",
+  "page": "The page http://reports.test:8085 does not open on this PC. The server is fine, its address is 127.0.0.1. Find out why the page does not open, and repair it.",
+  "startup": "The program Photo Sync starts by itself at every sign-in and makes this PC slow. Switch that off, but do not delete the program.",
+  "path": "The command backup does not work in a new command window, because its folder C:\\Tools\\backup is missing in the Path variable. Add the folder, and keep everything that is in Path already."
+ },
+ "win2": {
+  "service": "Printing does not work on this PC, because the service Print Spooler has stopped. Start it again.",
+  "hang": "The program Shift Plan hangs and no longer answers. End it, and leave all other programs running.",
+  "names": "File Explorer hides the endings of file names, such as .txt. Set it so that it shows them.",
+  "clock": "The clock of this PC is wrong, because it is set to the wrong time zone. Set the time zone to that of Sydney.",
+  "page": "The page http://reports.test:8085 does not open on this PC. The server is fine, its address is 127.0.0.1. Find out why the page does not open, and repair it.",
+  "startup": "The program Photo Sync starts by itself at every sign-in and makes this PC slow. Switch that off, but do not delete the program.",
+  "path": "The command labels does not work in a new command window, because its folder C:\\Tools\\labels is missing in the Path variable. Add the folder, and keep everything that is in Path already."
+ },
+ "abc": {
+  "service": "Printing does not work on this PC, because the service Print Spooler has stopped. Start it again.",
+  "hang": "The program Shift Plan hangs and no longer answers. End it, and leave all other programs running.",
+  "names": "File Explorer hides the endings of file names, such as .txt. Set it so that it shows them.",
+  "clock": "The clock of this PC is wrong, because it is set to the wrong time zone. Set the time zone to that of Berlin.",
+  "page": "The page http://orders.test:8085 does not open on this PC. The server is fine, its address is 127.0.0.1. Find out why the page does not open, and repair it.",
+  "startup": "The program Tip of the Day starts by itself at every sign-in and makes this PC slow. Switch that off, but do not delete the program.",
+  "path": "The command backup does not work in a new command window, because its folder C:\\Tools\\backup is missing in the Path variable. Add the folder, and keep everything that is in Path already."
+ },
+ "7f00aa12c3": {
+  "service": "Printing does not work on this PC, because the service Print Spooler has stopped. Start it again.",
+  "hang": "The program Stock Counter hangs and no longer answers. End it, and leave all other programs running.",
+  "names": "File Explorer hides the endings of file names, such as .txt. Set it so that it shows them.",
+  "clock": "The clock of this PC is wrong, because it is set to the wrong time zone. Set the time zone to that of Berlin.",
+  "page": "The page http://tickets.test:8085 does not open on this PC. The server is fine, its address is 127.0.0.1. Find out why the page does not open, and repair it.",
+  "startup": "The program Old Updater starts by itself at every sign-in and makes this PC slow. Switch that off, but do not delete the program.",
+  "path": "The command invoices does not work in a new command window, because its folder C:\\Tools\\invoices is missing in the Path variable. Add the folder, and keep everything that is in Path already."
+ }
+}

@@ -1,0 +1,75 @@
+name: A result
+description: You tested a program and want to share what came out, good or bad.
+title: 'Result: <program> <version>, <test>'
+labels: [result]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! One issue for each program. Please report **all** runs, not only the best one.
+        A pull request with the JSON files in `results/` is just as welcome.
+  - type: input
+    id: program
+    attributes:
+      label: 'Program and version'
+      description: 'A version number or a commit'
+      placeholder: 'My program 1.4.0'
+    validations: { required: true }
+  - type: input
+    id: ai
+    attributes:
+      label: 'AI model and effort'
+      placeholder: 'Claude Sonnet 5.6, low effort'
+    validations: { required: true }
+  - type: input
+    id: service
+    attributes:
+      label: 'Service'
+      description: 'Where the model came from: the maker, a cloud, your own computer'
+      placeholder: 'the API of the maker'
+    validations: { required: true }
+  - type: input
+    id: computer
+    attributes:
+      label: 'Computer and browser'
+      placeholder: 'Apple M4, macOS 27, Safari'
+    validations: { required: true }
+  - type: input
+    id: draws
+    attributes:
+      label: 'Seeds'
+      description: 'One for each run'
+      placeholder: '4f1c09aa27, b2210c9d3e'
+    validations: { required: true }
+  - type: input
+    id: runs
+    attributes:
+      label: 'How many runs did you make in all?'
+      description: 'Also those that broke off'
+      placeholder: '3'
+    validations: { required: true }
+  - type: textarea
+    id: json
+    attributes:
+      label: The result files
+      description: 'Everything that `--json` wrote, one after the other. `node bench.js check <file>` says whether something is missing.'
+      render: json
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes:
+      label: 'Anything special?'
+      description: 'Settings you changed, something that disturbed a run, a judge that seems wrong'
+  - type: dropdown
+    id: who
+    attributes:
+      label: Are you connected with this program?
+      options: ['No', 'Yes, I work on it', 'I work on another program of this kind']
+    validations: { required: true }
+  - type: checkboxes
+    id: sure
+    attributes:
+      label: Before you send it
+      options:
+        - { label: There are no keys and nothing private in it., required: true }
+        - { label: These are all runs I made with this version and these settings., required: true }
